@@ -1,4 +1,4 @@
-package com.example.katalogumkm.ui.theme.profile
+package com.example.katalogumkm.ui.profile
 
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult

@@ -1,4 +1,4 @@
-package com.example.katalogumkm.ui.theme.store
+package com.example.katalogumkm.ui.store
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

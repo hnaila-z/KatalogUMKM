@@ -1,4 +1,4 @@
-package com.example.katalogumkm.ui.theme.store
+package com.example.katalogumkm.ui.store
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
