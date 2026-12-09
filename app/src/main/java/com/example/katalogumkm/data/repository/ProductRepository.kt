@@ -21,8 +21,8 @@ class ProductRepository {
     }
 
     suspend fun uploadImage(bytes: ByteArray): String {
-        val path = "${UUID.randomUUID()}.jpg"
-        val bucket = db.storage.from("product-images")
+        val path = "produk/${UUID.randomUUID()}.jpg"
+        val bucket = db.storage.from("katalog-bucket")
         bucket.upload(path, bytes)
         return bucket.publicUrl(path)
     }
