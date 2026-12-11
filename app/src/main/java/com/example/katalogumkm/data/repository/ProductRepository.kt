@@ -26,4 +26,15 @@ class ProductRepository {
         bucket.upload(path, bytes)
         return bucket.publicUrl(path)
     }
+    suspend fun updateProduct(id: String, data: ProductInsert) {
+        db.from("products").update(data) {
+            filter { eq("id", id) }
+        }
+    }
+
+    suspend fun deleteProduct(id: String) {
+        db.from("products").delete {
+            filter { eq("id", id) }
+        }
+    }
 }

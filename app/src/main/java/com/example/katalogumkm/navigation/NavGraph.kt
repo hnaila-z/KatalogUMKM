@@ -29,11 +29,13 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.katalogumkm.data.SupabaseClient
 import com.example.katalogumkm.ui.auth.AuthScreen
+import com.example.katalogumkm.ui.favorite.FavoriteScreen
+import com.example.katalogumkm.ui.favorite.FavoriteViewModel
 import com.example.katalogumkm.ui.product.AddProductScreen
+import com.example.katalogumkm.ui.product.EditProductScreen
 import com.example.katalogumkm.ui.product.ProductDetailScreen
 import com.example.katalogumkm.ui.product.ProductScreen
 import com.example.katalogumkm.ui.product.ProductViewModel
-import com.example.katalogumkm.ui.product.ProductDetailScreen
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.status.SessionStatus
 import kotlinx.coroutines.flow.first
@@ -46,6 +48,7 @@ fun NavGraph() {
     val nav = rememberNavController()
     val scope = rememberCoroutineScope()
     val productVm: ProductViewModel = viewModel()
+    val favVm: FavoriteViewModel = viewModel()
 
     // Cek sesi login di awal aplikasi
     var startDest by remember { mutableStateOf<String?>(null) }
@@ -79,12 +82,17 @@ fun NavGraph() {
                         }
                     },
                     actions = {
+                        TextButton(onClick = { nav.navigate("favorites") }) {
+                            Text("Favorit")
+                        }
                         TextButton(onClick = {
                             scope.launch {
                                 auth.signOut()
                                 nav.navigate("auth") { popUpTo(0) }
                             }
-                        }) { Text("Keluar") }
+                        }) {
+                            Text("Keluar")
+                        }
                     }
                 )
             }
@@ -94,14 +102,17 @@ fun NavGraph() {
             composable("auth") {
                 AuthScreen(onSuccess = {
                     productVm.loadProducts()
+                    favVm.load()
                     nav.navigate("products") { popUpTo("auth") { inclusive = true } }
                 })
             }
             composable("products") {
                 ProductScreen(
                     vm = productVm,
+                    favVm = favVm,
                     onAddClick = { nav.navigate("add_product") },
-                    onProductClick = { id -> nav.navigate("product/$id") }
+                    onProductClick = { id -> nav.navigate("product/$id") },
+                    onEditClick = { id -> nav.navigate("edit_product/$id") }
                 )
             }
             composable("add_product") {
@@ -111,6 +122,20 @@ fun NavGraph() {
                 ProductDetailScreen(
                     productId = entry.arguments?.getString("id").orEmpty(),
                     productVm = productVm
+                )
+            }
+            composable("edit_product/{id}") { entry ->
+                EditProductScreen(
+                    productId = entry.arguments?.getString("id").orEmpty(),
+                    vm = productVm,
+                    onDone = { nav.popBackStack() }
+                )
+            }
+            composable("favorites") {
+                FavoriteScreen(
+                    favVm = favVm,
+                    productVm = productVm,
+                    onProductClick = { id -> nav.navigate("product/$id") }
                 )
             }
         }

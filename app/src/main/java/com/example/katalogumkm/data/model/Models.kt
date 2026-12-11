@@ -6,10 +6,22 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class Product(
     val id: String,
+    @SerialName("owner_id") val ownerId: String? = null,
     val nama: String,
     val harga: Int,
     val deskripsi: String? = null,
     @SerialName("image_url") val imageUrl: String? = null
+)
+
+@Serializable
+data class Favorite(
+    val id: String,
+    @SerialName("product_id") val productId: String
+)
+
+@Serializable
+data class FavoriteInsert(
+    @SerialName("product_id") val productId: String
 )
 
 @Serializable

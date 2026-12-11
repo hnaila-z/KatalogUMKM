@@ -52,4 +52,31 @@ class ProductViewModel : ViewModel() {
     }
 
     fun resetSaved() = _state.update { it.copy(saved = false) }
+    fun updateProduct(
+        id: String, nama: String, harga: Int, deskripsi: String,
+        imageBytes: ByteArray?, oldUrl: String?
+    ) {
+        viewModelScope.launch {
+            _state.update { it.copy(isLoading = true, error = null, saved = false) }
+            try {
+                val url = if (imageBytes != null) repo.uploadImage(imageBytes) else oldUrl
+                repo.updateProduct(id, ProductInsert(nama, harga, deskripsi, url))
+                _state.update { it.copy(saved = true) }
+                loadProducts()
+            } catch (e: Exception) {
+                _state.update { it.copy(isLoading = false, error = e.message) }
+            }
+        }
+    }
+
+    fun deleteProduct(id: String) {
+        viewModelScope.launch {
+            try {
+                repo.deleteProduct(id)
+                loadProducts()
+            } catch (e: Exception) {
+                _state.update { it.copy(error = e.message) }
+            }
+        }
+    }
 }
