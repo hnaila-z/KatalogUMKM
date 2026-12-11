@@ -49,3 +49,17 @@ data class ReviewInsert(
     val rating: Int,
     val komentar: String?
 )
+
+@Serializable
+data class Profile(
+    val id: String,
+    val nama: String? = null,
+    @SerialName("foto_url") val fotoUrl: String? = null
+)
+
+@Serializable
+data class ProfileUpsert(
+    val id: String,
+    val nama: String?,
+    @SerialName("foto_url") val fotoUrl: String?
+)
